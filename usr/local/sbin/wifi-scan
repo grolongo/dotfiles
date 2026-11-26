@@ -35,7 +35,9 @@ wpasupplicant_method() {
 
 aircrackng_method() {
     local interface
-    interface=$(ip route get 1.1.1.1 | grep -oP 'dev\s+\K[^ ]+')
+    interface=$(for i in /sys/class/net/*; do
+                    { [ -d "$i/wireless" ] || [ -e "$i/phy80211" ]; } &&
+                        basename "$i"; done | head -n1)
     airmon-ng start "${interface}"
     airodump-ng "${interface}mon"
     airmon-ng stop "${interface}mon"

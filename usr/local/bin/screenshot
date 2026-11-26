@@ -16,10 +16,10 @@ Take a screenshot with grim and save it to a folder
 If no capture option is given, take a screenshot of the whole screen.
 
 Options:
-  -f, --fullscreen      Take a screenshot of the whole screen.
-  -s, --selection       Select a region with slurp before capturing.
-  -d, --directory=DIR   Save the screenshot in DIR (created if missing).
-  -h, --help            Show this help and exit.
+  -f, --fullscreen     Take a screenshot of the whole screen.
+  -s, --selection      Select a region with slurp before capturing.
+  -d, --directory=DIR  Save the screenshot in DIR (created if missing).
+  -h, --help           Show this help and exit.
 EOF
     exit 0
 }
@@ -34,7 +34,7 @@ usage_error() {
                '[-d|--directory DIR]'
         printf "Try '%s --help' for more information.\n" "${prog}"
     }  >&2
-    exit 1
+    exit 2
 }
 
 capture() {

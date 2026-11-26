@@ -213,6 +213,7 @@ apt_common() {
 
     local packagesnore=(
         obs-studio
+        obs-plugins
     )
 
     for p in "${packagesnore[@]}"; do
@@ -827,6 +828,7 @@ set_sway() {
         wireplumber
         wl-clipboard
         xdg-desktop-portal
+        xdg-desktop-portal-gtk
         xdg-desktop-portal-wlr
         xwayland
         yaru-theme-gtk

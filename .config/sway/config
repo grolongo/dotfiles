@@ -28,11 +28,13 @@ set $right f
 # ==================
 
 exec swayidle -w \
-         timeout 300 swaylock-randomize \
+         timeout 300 "swaylock-randomize \
+         --directory=$HOME/SynologyDrive/memes/intelligence_logos" \
          timeout 600 'swaymsg "output * power off"' \
                  resume 'swaymsg "output * power on"' \
          timeout 1200 'systemctl suspend' \
-         before-sleep swaylock-randomize
+                 before-sleep "swaylock-randomize \
+                 --directory=$HOME/SynologyDrive/memes/intelligence_logos"
 
 # ======================
 # Input(s) configuration

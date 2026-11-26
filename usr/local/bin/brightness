@@ -29,7 +29,7 @@ usage_error() {
         printf 'Usage: %s <up|down>\n' "${prog}"
         printf "Try '%s --help' for more information.\n" "${prog}"
     } >&2
-    exit 1
+    exit 2
 }
 
 dispatch() {

@@ -4,8 +4,85 @@ set -u
 set -o pipefail
 IFS=$'\n\t'
 
-image_directory="${HOME}/SynologyDrive/memes/intelligence_logos"
-image=$(find "${image_directory}" -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) \
-             -print0 | shuf -z -n1 | xargs -0 -r printf '%s\n')
+readonly prog="${0##*/}"
+folder="${HOME}/Pictures/"
 
-swaylock --image "${image}"
+usage() {
+    cat << EOF
+Usage: ${prog} [options]
+
+Select a picture at random from a folder specified by the user or the default
+${folder}, and set it as the lock screen image for swaylock (Wayland).
+
+Supported formats:
+  png, jpg, jpeg
+
+Options:
+  -d, --directory=DIR  Directory to choose a random image from.
+  -h, --help           Show this help and exit.
+EOF
+    exit 0
+}
+
+usage_error() {
+    {
+        printf '%s: %s\n' "${prog}" "${1}"
+        printf 'Usage: %s %s\n' "${prog}" '[-d|--directory DIR]'
+        printf "Try '%s --help' for more information.\n" "${prog}"
+    }  >&2
+    exit 2
+}
+
+parse_args() {
+    while (( $# > 0 )); do
+        case "${1}" in
+            -h | --help)
+                usage
+                ;;
+            -d | --directory)
+                if (( $# < 2 )); then
+                    usage_error "option '${1}' requires a path to a directory"
+                fi
+                folder="${2}"
+                shift 2
+                ;;
+            --directory=*)
+                folder="${1#*=}"
+                shift
+                ;;
+            -*)
+                usage_error "unknown option '${1}'"
+                ;;
+            *)
+                usage_error "unknown argument '${1}'"
+                ;;
+        esac
+    done
+
+    folder="${folder/#\~/${HOME}}"
+
+    if [[ ! -d "${folder}" ]]; then
+        usage_error "'${folder}' is not a directory"
+    fi
+}
+
+main() {
+    local image
+
+    parse_args "$@"
+
+    image=$(find "${folder}" -type f \
+                 \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) \
+                 -print0 \
+                | shuf -z -n1 \
+                | tr -d '\0')
+
+    if [[ -z "${image}" ]]; then
+        printf '%s: no image found in %s\n' "${prog}" "${folder}" >&2
+        exit 1
+    fi
+
+    exec swaylock --image "${image}"
+}
+
+main "$@"
