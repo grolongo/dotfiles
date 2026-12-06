@@ -1,0 +1,179 @@
+#!/usr/bin/env bash
+set -e
+set -u
+set -o pipefail
+IFS=$'\n\t'
+
+readonly prog="${0##*/}"
+
+usage() {
+    cat << EOF
+Usage: ${prog}
+
+Scan for discoverable Wi-Fi endpoints using either WPA Supplicant, iw,
+NetworkManager (nmcli) or Aircrack-ng. Requires root.
+
+Options:
+  -h, --help  Show this help and exit.
+EOF
+    exit 0
+}
+
+usage_error() {
+    {
+        printf '%s: %s\n' "${prog}" "${1}"
+        printf 'Usage: %s\n' "${prog}"
+        printf "Try '%s --help' for more information\n" "${prog}"
+    }  >&2
+    exit 2
+}
+
+msg_info() {
+    printf '\n'
+    printf '%s\n' "$1" >&2
+}
+
+msg_error() {
+    printf '%s: %s\n' "${prog}" "$1" >&2
+}
+
+check_is_sudo() {
+    if (( EUID != 0 )); then
+        msg_error "requires root privileges, use sudo"
+        exit 1
+    fi
+}
+
+detect_interface() {
+    local path
+    for path in /sys/class/net/*; do
+        if [[ -d "${path}/wireless" || -e "${path}/phy80211" ]]; then
+            interface=${path##*/}
+            return 0
+        fi
+    done
+    msg_error "no wireless interface found"
+    exit 1
+}
+
+detect_monitor_interface() {
+    local path type
+    for path in /sys/class/net/*; do
+        if read -r type < "${path}/type" 2> /dev/null && [[ "${type}" == 803 ]]
+        then
+            interface_monitored=${path##*/}
+            return 0
+        fi
+    done
+    msg_error "no monitor-mode interface found"
+    exit 1
+}
+
+wpasupplicant_method() {
+    local wpa_wait
+    wpa_wait=10
+    wpa_cli -i "${interface}" scan
+    printf 'Waiting %d seconds before showing results\n\n' "${wpa_wait}"
+    sleep "${wpa_wait}"
+    wpa_cli -i "${interface}" scan_results
+}
+
+iw_method() {
+    printf 'Scanning on %s\n\n' "${interface}"
+    printf '%11s  %-17s %9s  %s\n' "SIGNAL" "BSSID" "FREQ" "SSID"
+
+    iw dev "${interface}" scan | awk '
+        function flush() {
+            if (bss == "")
+                return
+            if (ssid == "")
+                ssid = "<hidden>"
+            printf "%7.1f dBm  %-17s %5s MHz  %s\n", sig, bss, freq, ssid
+        }
+        /^BSS / {
+            flush()
+            bss = $2
+            sub(/\(.*$/, "", bss)
+            freq = ""
+            sig = -100
+            ssid = ""
+            next
+        }
+        /^[ \t]+freq:/   { freq = $2 }
+        /^[ \t]+signal:/ { sig = $2 }
+        /^[ \t]+SSID:/ {
+            sub(/^[ \t]+SSID: ?/, "")
+            ssid = $0
+        }
+        END { flush() }
+    ' | sort -rn
+}
+
+nmcli_method() {
+    nmcli device wifi list ifname "${interface}" --rescan yes
+}
+
+aircrackng_method() {
+    airmon-ng start "${interface}"
+    detect_monitor_interface
+    airodump-ng "${interface_monitored}"
+    airmon-ng stop "${interface_monitored}"
+}
+
+dispatch() {
+    local choice
+
+    while true; do
+        printf '\nChoose which method to use:\n'
+        printf '  [1] wpa_supplicant\n'
+        printf '  [2] iw\n'
+        printf '  [3] nmcli\n'
+        printf '  [4] aircrack-ng\n\n'
+        read -r -p "Selected method => " choice
+
+        case "$choice" in
+            1)
+                wpasupplicant_method
+                break
+                ;;
+            2)
+                iw_method
+                break
+                ;;
+            3)
+                nmcli_method
+                break
+                ;;
+            4)
+                aircrackng_method
+                break
+                ;;
+            *)
+                msg_info 'Wrong input, please choose one of available options'
+                ;;
+        esac
+    done
+}
+
+main() {
+    case "${1:-}" in
+        -h | --help)
+            usage
+            ;;
+        "")
+            ;;
+        -*)
+            usage_error "unknown option '$1'"
+            ;;
+        *)
+            usage_error "unknown argument '$1'"
+            ;;
+    esac
+
+    check_is_sudo
+
+    detect_interface
+    dispatch
+}
+
+main "$@"
