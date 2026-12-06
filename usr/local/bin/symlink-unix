@@ -288,7 +288,7 @@ symlink_binary() {
             symlink_root "usr/local/bin/volume-sound"
             symlink_root "usr/local/sbin/keyboard-backlight"
             symlink_root "usr/local/sbin/password-store-cryptsetup"
-            symlink_root "usr/local/sbin/wifi-scan"
+            symlink_root "usr/local/sbin/wifiscan"
         fi
     fi
 }
