@@ -32,10 +32,15 @@ usage_error() {
     exit 2
 }
 
+msg_error() {
+    local text="${1}"; shift
+    printf "%s: ${text}\n" "${prog}" "$@" >&2
+    exit 1
+}
+
 filecheck() {
     if [[ ! -f "${1}" ]]; then
-        printf "%s: file does not exist '%s' \n" "${prog}" "${1}" >&2
-        exit 1
+        msg_error "file does not exist '%s'" "${1}"
     fi
 }
 

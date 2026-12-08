@@ -29,13 +29,18 @@ usage_error() {
     exit 2
 }
 
+msg_error() {
+    local text="${1}"; shift
+    printf "%s: ${text}\n" "${prog}" "$@" >&2
+    exit 1
+}
+
 read_battery() {
     local battery_path
     battery_path="/sys/class/power_supply/BAT0"
 
     if [[ ! -d "${battery_path}" ]]; then
-        printf '%s: no battery at %s\n' "${prog}" "${battery_path}" >&2
-        exit 1
+        msg_error 'no battery found at: %s' "${battery_path}"
     fi
 
     battery_status=$(< "${battery_path}/status")

@@ -23,24 +23,29 @@ usage_error() {
     {
         printf '%s: %s\n' "${prog}" "${1}"
         printf 'Usage: %s\n' "${prog}"
-        printf "Try '%s --help' for more information\n" "${prog}"
-    }  >&2
+        printf "Try '%s --help' for more information.\n" "${prog}"
+    } >&2
     exit 2
 }
 
-msg_info() {
-    printf '\n'
-    printf '%s\n' "$1" >&2
+msg() {
+    local text="${1}"; shift
+    {
+        printf '\n'
+        # shellcheck disable=SC2059
+        printf "${text}\n" "$@"
+    } >&2
 }
 
 msg_error() {
-    printf '%s: %s\n' "${prog}" "$1" >&2
+    local text="${1}"; shift
+    printf "%s: ${text}\n" "${prog}" "$@" >&2
+    exit 1
 }
 
 check_is_sudo() {
     if (( EUID != 0 )); then
         msg_error "requires root privileges, use sudo"
-        exit 1
     fi
 }
 
@@ -53,7 +58,6 @@ detect_interface() {
         fi
     done
     msg_error "no wireless interface found"
-    exit 1
 }
 
 detect_monitor_interface() {
@@ -66,7 +70,6 @@ detect_monitor_interface() {
         fi
     done
     msg_error "no monitor-mode interface found"
-    exit 1
 }
 
 wpasupplicant_method() {
@@ -149,7 +152,7 @@ dispatch() {
                 break
                 ;;
             *)
-                msg_info 'Wrong input, please choose one of available options'
+                msg '⚠️ Please choose one of the available options'
                 ;;
         esac
     done
@@ -163,10 +166,10 @@ main() {
         "")
             ;;
         -*)
-            usage_error "unknown option '$1'"
+            usage_error "unknown option '${1}'"
             ;;
         *)
-            usage_error "unknown argument '$1'"
+            usage_error "unknown argument '${1}'"
             ;;
     esac
 

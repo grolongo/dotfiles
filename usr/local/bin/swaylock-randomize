@@ -33,6 +33,12 @@ usage_error() {
     exit 2
 }
 
+msg_error() {
+    local text="${1}"; shift
+    printf "%s: ${text}\n" "${prog}" "$@" >&2
+    exit 1
+}
+
 parse_args() {
     while (( $# > 0 )); do
         case "${1}" in
@@ -78,8 +84,7 @@ main() {
                 | tr -d '\0')
 
     if [[ -z "${image}" ]]; then
-        printf '%s: no image found in %s\n' "${prog}" "${folder}" >&2
-        exit 1
+        msg_error 'no image found in %s' "${folder}"
     fi
 
     exec swaylock --image "${image}"
