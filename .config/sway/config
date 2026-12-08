@@ -28,12 +28,12 @@ set $right f
 # ==================
 
 exec swayidle -w \
-         timeout 300 "swaylock-randomize \
+         timeout 300 "swaylockrand \
          --directory=$HOME/SynologyDrive/memes/intelligence_logos" \
          timeout 600 'swaymsg "output * power off"' \
                  resume 'swaymsg "output * power on"' \
          timeout 1200 'systemctl suspend' \
-                 before-sleep "swaylock-randomize \
+                 before-sleep "swaylockrand \
                  --directory=$HOME/SynologyDrive/memes/intelligence_logos"
 
 # ======================
@@ -121,7 +121,7 @@ bindsym $mod+Return  exec $term
 bindsym $mod+d       exec $menu
 bindsym $mod+Shift+q kill
 bindsym $mod+Shift+c reload
-bindsym $mod+Shift+l exec swaylock-randomize
+bindsym $mod+Shift+l exec swaylockrand
 bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
 
 # Move your focus around

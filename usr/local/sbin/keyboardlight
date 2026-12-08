@@ -12,19 +12,19 @@ IFS=$'\n\t'
 # As a shortcut you could allow to admin users to run via sudo without password
 # prompt. To do this you must add sudoers file the next contents:
 #
-#  Cmnd_Alias CMDS = /usr/local/bin/keyboard-backlight
+#  Cmnd_Alias CMDS = /usr/local/bin/keyboardlight
 #  %admin ALL = (ALL) NOPASSWD: CMDS
 #
 # After this you can use this script as follows:
 #
 #     Increase backlight keyboard:
-#	    $ sudo keyboard-backlight up
+#	    $ sudo keyboardlight up
 #     Decrease backlight keyboard:
-#	    $ sudo keyboard-backlight down
+#	    $ sudo keyboardlight down
 #     Increase to total value backlight keyboard:
-#	    $ sudo keyboard-backlight total
+#	    $ sudo keyboardlight total
 #     Turn off backlight keyboard:
-#	    $ sudo keyboard-backlight off
+#	    $ sudo keyboardlight off
 #
 # You can customize the amount of backlight by step by changing the INCREMENT
 # variable as you want it.
@@ -71,7 +71,7 @@ main() {
             done
             ;;
         *)
-            printf 'Use: keyboard-backlight up|down|total|off\n'
+            printf 'Use: keyboardlight up|down|total|off\n'
             ;;
     esac
 
