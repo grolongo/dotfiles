@@ -284,6 +284,7 @@ symlink_binary() {
             symlink_root "usr/local/bin/brightness"
             symlink_root "usr/local/bin/colorpicker"
             symlink_root "usr/local/bin/screenshot"
+            symlink_root "usr/local/bin/screenrec"
             symlink_root "usr/local/bin/swaylockrand"
             symlink_root "usr/local/bin/soundvolume"
             symlink_root "usr/local/sbin/keyboardlight"

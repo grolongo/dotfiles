@@ -5,7 +5,7 @@ set -o pipefail
 IFS=$'\n\t'
 
 readonly prog="${0##*/}"
-folder="${HOME}/Pictures/screenshots/"
+folder="${HOME}/Pictures/screenshots"
 
 usage() {
     cat << EOF
@@ -99,8 +99,8 @@ dispatch() {
 }
 
 notification() {
-    notify-send "Screenshot" \
-                "Image saved in ${folder}" \
+    notify-send "screenshot" \
+                "Image saved at: ${file}" \
                 --icon="${file}"
 }
 
