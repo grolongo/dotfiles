@@ -40,7 +40,15 @@ usage_error() {
 capture() {
     mkdir -p "${folder}"
     file="${folder}/$(date +'recording_%Y-%m-%d_%H-%M-%S.mkv')"
+    notification_start
     wf-recorder "$@" --file "${file}"
+}
+
+stop_if_recording() {
+    if pgrep -x wf-recorder > /dev/null; then
+        pkill -INT -x wf-recorder
+        exit 0
+    fi
 }
 
 parse_args() {
@@ -98,16 +106,24 @@ dispatch() {
     esac
 }
 
-notification() {
+notification_start() {
+    notify-send "screenrec" \
+                "Recording started!" \
+                --expire-time=3000 \
+                --icon=/usr/share/icons/Yaru/24x24@2x/apps/camera-app.png
+}
+
+notification_end() {
     notify-send "screenrec" \
                 "Recording saved at: ${file}" \
-                --icon="${file}"
+                --icon=/usr/share/icons/Yaru/24x24@2x/apps/camera-app.png
 }
 
 main() {
+    stop_if_recording
     parse_args "$@"
     dispatch
-    notification
+    notification_end
 }
 
 main "$@"

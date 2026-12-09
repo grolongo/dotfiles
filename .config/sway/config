@@ -23,9 +23,9 @@ set $down  n
 set $up    p
 set $right f
 
-# ==================
+# ------------------------------------------------------------------------------
 # Idle configuration
-# ==================
+# ------------------------------------------------------------------------------
 
 exec swayidle -w \
          timeout 300 "swaylockrand \
@@ -36,9 +36,9 @@ exec swayidle -w \
                  before-sleep "swaylockrand \
                  --directory=$HOME/SynologyDrive/memes/intelligence_logos"
 
-# ======================
+# ------------------------------------------------------------------------------
 # Input(s) configuration
-# ======================
+# ------------------------------------------------------------------------------
 
 input type:keyboard {
     xkb_layout "fr"
@@ -65,9 +65,9 @@ input type:pointer {
     # scroll_factor
 }
 
-# =================
+# ------------------------------------------------------------------------------
 # Window Management
-# =================
+# ------------------------------------------------------------------------------
 
 # Workspaces
 set $ws1 "1"
@@ -111,9 +111,9 @@ for_window [window_type="menu"]   floating enable
 
 for_window [app_id="firefox_firefox" title="Library"] floating enable
 
-# ========
+# ------------------------------------------------------------------------------
 # Bindings
-# ========
+# ------------------------------------------------------------------------------
 
 bindsym $mod+Shift+t move container to workspace prev; workspace prev
 bindsym $mod+Tab     workspace next
@@ -122,7 +122,9 @@ bindsym $mod+d       exec $menu
 bindsym $mod+Shift+q kill
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+l exec swaylockrand
-bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. \
+Do you really want to exit sway? This will end your Wayland session.' \
+-B 'Yes, exit sway' 'swaymsg exit'
 
 # Move your focus around
 bindsym $mod+$left  focus left
@@ -222,13 +224,15 @@ bindsym --locked XF86KbdBrightnessDown exec "sudo keyboard-backlight down"
 bindsym --locked XF86KbdBrightnessUp   exec "sudo keyboard-backlight up"
 
 # Special keys to take a screenshot with grim
-bindsym print      exec "screenshot --fullscreen --directory=$HOME/Downloads"
-bindsym ctrl+print exec "screenshot --selection --directory=$HOME/Downloads"
-bindsym $mod+c     exec colorpicker
+bindsym $mod+print       exec "screenshot --fullscreen --directory=$HOME/Downloads"
+bindsym $mod+Shift+print exec "screenshot --selection --directory=$HOME/Downloads"
+bindsym $mod+v           exec "screenrec --fullscreen --directory=$HOME/Downloads"
+bindsym $mod+Shift+v     exec "screenrec --selection --directory=$HOME/Downloads"
+bindsym $mod+c           exec colorpicker
 
-# =========
+# ------------------------------------------------------------------------------
 # GTK Theme
-# =========
+# ------------------------------------------------------------------------------
 
 set $gnome-schema org.gnome.desktop.interface
 
@@ -240,17 +244,17 @@ exec_always {
     gsettings set $gnome-schema monospace-font-name 'Ubuntu Sans Mono'
 }
 
-# ======
+# ------------------------------------------------------------------------------
 # Design
-# ======
+# ------------------------------------------------------------------------------
 
 titlebar_padding 4 2
 # purple scheme
 client.focused #8066bb #6141ab #ffffff #8066bb #8066bb
 
-# ==========
+# ------------------------------------------------------------------------------
 # Status Bar
-# ==========
+# ------------------------------------------------------------------------------
 
 bar swaybar_command waybar
 
