@@ -41,7 +41,7 @@ capture() {
     mkdir -p "${folder}"
     file="${folder}/$(date +'recording_%Y-%m-%d_%H-%M-%S.mkv')"
     notification_start
-    wf-recorder "$@" --file "${file}"
+    wf-recorder "$@" --audio-backend=pipewire --audio --file "${file}"
 }
 
 stop_if_recording() {
