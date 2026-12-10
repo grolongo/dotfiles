@@ -15,15 +15,15 @@ Wrapper around wf-recorder. Screen record with grim and save it to a folder
 (default: ${folder}). If no capture option is given, screen record the whole
 screen.
 
-This wrapper is more useful when used with a keybind configured in your window
-manager or desktop environment.
+Even though this program can be run from the command line, its main purpose is
+to be used with a keybind configured in your window manager or desktop
+environment.
 
 For example, in your Sway configuration file:
 bindsym \$mod+v       exec "screenrec --fullscreen"
 bindsym \$mod+Shift+v exec "screenrec --selection"
 
-The keybind starts the recording and using the keybind again stops it, like a
-toggle.
+The keybind toggles the start of the recording and stops it on the next press.
 
 Options:
   -f, --fullscreen     Record the whole screen.
@@ -111,6 +111,19 @@ parse_args() {
     folder="${folder/#\~/${HOME}}"
 }
 
+notification_start() {
+    notify-send "screenrec" \
+                "Recording started!" \
+                --expire-time=3000 \
+                --icon=/usr/share/icons/Yaru/24x24@2x/apps/camera-app.png
+}
+
+notification_end() {
+    notify-send "screenrec" \
+                "Recording saved at: ${file}" \
+                --icon=/usr/share/icons/Yaru/24x24@2x/apps/camera-app.png
+}
+
 dispatch() {
     local region
 
@@ -123,19 +136,6 @@ dispatch() {
             capture -g "${region}"
             ;;
     esac
-}
-
-notification_start() {
-    notify-send "screenrec" \
-                "Recording started!" \
-                --expire-time=3000 \
-                --icon=/usr/share/icons/Yaru/24x24@2x/apps/camera-app.png
-}
-
-notification_end() {
-    notify-send "screenrec" \
-                "Recording saved at: ${file}" \
-                --icon=/usr/share/icons/Yaru/24x24@2x/apps/camera-app.png
 }
 
 main() {

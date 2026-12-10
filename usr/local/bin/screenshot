@@ -15,8 +15,9 @@ Wrapper around grim. Take a screenshot with grim and save it to a folder
 (default: ${folder}). If no capture option is given, take a screenshot of the
 whole screen.
 
-This wrapper is more useful when used with a keybind configured in your window
-manager or desktop environment.
+Even though this program can be run from the command line, its main purpose is
+to be used with a keybind configured in your window manager or desktop
+environment.
 
 For example, in your Sway configuration file:
 bindsym \$mod+print       exec "screenshot --fullscreen"
