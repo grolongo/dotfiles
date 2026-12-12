@@ -761,9 +761,30 @@ function Install-WinGet {
         $torShortcutLocation = Join-Path -Path $env:APPDATA -ChildPath 'Microsoft' -AdditionalChildPath 'Windows', 'Start Menu', 'Programs', 'Tor Browser.lnk'
 
         $WScriptShell = New-Object -ComObject WScript.Shell
-        $shortcut = $WScriptShell.CreateShortcut($torShortcutLocation)
-        $shortcut.TargetPath = $torProgramLocation
-        $shortcut.Save()
+        $torShortcut = $WScriptShell.CreateShortcut($torShortcutLocation)
+        $torShortcut.TargetPath = $torProgramLocation
+        $torShortcut.Save()
+    }
+
+    if ($PSCmdlet.ShouldContinue('Continue?', 'Installing wcap')) {
+        winget install --exact --id 'mmozeiko.wcap'
+        Start-Sleep -Seconds 5
+
+        $wcapProgramLocation = Join-Path -Path $env:LOCALAPPDATA -ChildPath 'Microsoft' -AdditionalChildPath 'WinGet', 'Packages', 'mmozeiko.wcap_Microsoft.Winget.Source_8wekyb3d8bbwe', 'wcap-x64.exe'
+        $wcapShortcutLocation = Join-Path -Path $env:APPDATA -ChildPath 'Microsoft' -AdditionalChildPath 'Windows', 'Start Menu', 'Programs', 'wcap-x64.lnk'
+
+        $WScriptShell = New-Object -ComObject WScript.Shell
+        $wcapShortcut = $WScriptShell.CreateShortcut($wcapShortcutLocation)
+        $wcapShortcut.TargetPath = $wcapProgramLocation
+        $wcapShortcut.Save()
+
+        # disabling Win+V shortcut from clipboard to let it free for something else
+        if ($PSCmdlet.ShouldContinue('Continue?', 'Freeing Win+V shortcut for wincap.')) {
+            $disabledHotkeysCurrent = (Get-ItemProperty -Path $explorerAdvanced -Name "DisabledHotkeys" -ErrorAction SilentlyContinue).DisabledHotkeys
+            if ($disabledHotkeysCurrent -notmatch "V") {
+                Set-ItemProperty -Path $explorerAdvanced -Name "DisabledHotkeys" -Value ($disabledHotkeysCurrent + "V") -Type String
+            }
+        }
     }
 
     if ($PSCmdlet.ShouldContinue('Continue?', 'Installing iCloud')) {
