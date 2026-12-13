@@ -147,6 +147,18 @@ function Set-PowerShell {
     }
 }
 
+function Set-Wcap {
+    [CmdletBinding(SupportsShouldProcess)]
+    param()
+
+    if ($PSCmdlet.ShouldContinue('Continue?', 'Symlinking wcap config file.')) {
+        $wcapConfigDirectory = Join-Path -Path $env:LOCALAPPDATA -ChildPath 'Microsoft' -AdditionalChildPath 'WinGet', 'Packages', 'mmozeiko.wcap_Microsoft.Winget.Source_8wekyb3d8bbwe'
+        New-Item -Force -Path $wcapConfigDirectory -ItemType directory
+        New-Item -Force -Path (Join-Path -Path $wcapConfigDirectory -ChildPath 'wcap-x64.ini') -ItemType SymbolicLink `
+          -Value (Join-Path -Path $dotfilesRoot -ChildPath 'wcap-x64.ini')
+    }
+}
+
 Get-Version
 Set-Path
 # Set-Emacs
@@ -156,3 +168,4 @@ Set-Git
 Set-Aria2
 Set-Autohotkey
 Set-PowerShell
+Set-Wcap
