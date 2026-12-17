@@ -828,12 +828,14 @@ function Install-Extra {
 
         $mpvConfigDirectory = Join-Path -Path $env:APPDATA -ChildPath 'mpv'
         $mpvScriptDirectory = Join-Path -Path $mpvConfigDirectory -ChildPath 'scripts'
+        $mpvShaderDirectory = Join-Path -Path $mpvConfigDirectory -ChildPath 'shaders'
         $uoscDownloadLocation = Join-Path -Path $env:TEMP -ChildPath 'uosc.zip'
 
         New-Item -Force -Path $mpvConfigDirectory -ItemType directory
         New-Item -Force -Path (Join-Path -Path $mpvConfigDirectory -ChildPath 'fonts') -ItemType directory
         New-Item -Force -Path $mpvScriptDirectory -ItemType directory
         New-Item -Force -Path (Join-Path -Path $mpvScriptDirectory -ChildPath 'uosc') -ItemType directory
+        New-Item -Force -Path $mpvShaderDirectory -ItemType directory
 
         Invoke-WebRequest -Uri 'https://github.com/tomasklaen/uosc/releases/latest/download/uosc.zip' -OutFile $uoscDownloadLocation
         Expand-Archive -Path $uoscDownloadLocation -DestinationPath $mpvConfigDirectory
@@ -843,6 +845,8 @@ function Install-Extra {
         Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/mfcc64/mpv-scripts/master/visualizer.lua' -OutFile (Join-Path -Path $mpvScriptDirectory -ChildPath 'visualizer.lua')
         Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/occivink/mpv-scripts/master/scripts/crop.lua' -OutFile (Join-Path -Path $mpvScriptDirectory -ChildPath 'crop.lua')
         Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/occivink/mpv-scripts/master/scripts/encode.lua' -OutFile (Join-Path -Path $mpvScriptDirectory -ChildPath 'encode.lua')
+        Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/kasper93/mpv360/master/scripts/mpv360.lua' -OutFile (Join-Path -Path $mpvScriptDirectory -ChildPath 'mpv360.lua')
+        Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/kasper93/mpv360/master/shaders/mpv360.glsl' -OutFile (Join-Path -Path $mpvShaderDirectory -ChildPath 'mpv360.glsl')
     }
 
     if ($PSCmdlet.ShouldContinue('Continue?', 'Installing Findutils')) {
