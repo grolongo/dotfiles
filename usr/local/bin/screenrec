@@ -5,6 +5,8 @@ set -o pipefail
 IFS=$'\n\t'
 
 readonly prog="${0##*/}"
+readonly statefile="${XDG_RUNTIME_DIR:-/tmp}/screenrec.lock"
+readonly waybar_signal=8
 folder="${HOME}/Videos"
 
 usage() {
@@ -47,9 +49,23 @@ usage_error() {
     exit 2
 }
 
+waybar_refresh() {
+    pkill -RTMIN+"${waybar_signal}" -x waybar || true
+}
+
+recording_indicator_off() {
+    rm -f "${statefile}"
+    waybar_refresh
+}
+
 capture() {
     mkdir -p "${folder}"
     file="${folder}/$(date +'recording_%Y-%m-%d_%H-%M-%S.mkv')"
+
+    touch "${statefile}"
+    trap recording_indicator_off EXIT
+    waybar_refresh
+
     notification_start
     wf-recorder "$@" \
                 --audio-backend=pipewire \

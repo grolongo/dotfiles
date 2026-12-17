@@ -30,6 +30,8 @@
         "power-profiles-daemon",
         "idle_inhibitor",
         "tray",
+        "custom/recording-dot",
+        "custom/recording-text",
         "clock"
     ],
 
@@ -131,11 +133,6 @@
         "tooltip": false
     },
 
-    "clock": {
-        "format-alt": "{:%a %d %b %H:%M}",
-        "tooltip": false
-    },
-
     "sway/language": {
         "format": "{flag}",
         "on-click": "swaymsg input type:keyboard xkb_switch_layout next",
@@ -154,5 +151,26 @@
     "tray": {
         "icon-size": 20,
         "spacing": 4
+    },
+
+    "custom/recording-dot": {
+        "exec": "[ -e ${XDG_RUNTIME_DIR:-/tmp}/screenrec.lock ] && echo '⬤'",
+        "interval": "once",
+        "signal": 8,
+        "tooltip": false,
+        "on-click": "pkill -INT -x wf-recorder"
+    },
+
+    "custom/recording-text": {
+        "exec": "[ -e ${XDG_RUNTIME_DIR:-/tmp}/screenrec.lock ] && echo 'REC'",
+        "interval": "once",
+        "signal": 8,
+        "tooltip": false,
+        "on-click": "pkill -INT -x wf-recorder"
+    },
+
+    "clock": {
+        "format-alt": "{:%a %d %b %H:%M}",
+        "tooltip": false
     }
 }

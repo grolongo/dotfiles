@@ -3,9 +3,9 @@
     font-size: 14px;
 }
 
-/* ***************** */
-/* Main Bar Settings */
-/* ***************** */
+/* ************************************************************************** */
+/* Main Bar Settings                                                          */
+/* ************************************************************************** */
 
 /* top, right, bottom, left */
 
@@ -75,9 +75,9 @@ button {
     margin-left: 0px;
 }
 
-/* **************** */
-/* Modules Settings */
-/* **************** */
+/* ************************************************************************** */
+/* Modules Settings                                                           */
+/* ************************************************************************** */
 
 /* uncomment to have spaces between modules */
 /* #workspaces { */
@@ -129,4 +129,24 @@ button {
 
 #disk.critical {
     color: #f53c3c;
+}
+
+#custom-recording-dot {
+    color: #ff0000;
+    font-size: 20px;
+    padding: 0px 0px 0px 8px;
+    animation: recording-fade 2s ease-in-out infinite;
+}
+
+#custom-recording-text {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 0px 0px 0px 2px;
+}
+
+@keyframes recording-fade {
+    0%   { opacity: 1; }
+    50%  { opacity: 0.2; }
+    100% { opacity: 1; }
 }
