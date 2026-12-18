@@ -286,7 +286,7 @@ apt_common() {
         sudo -u "${SUDO_USER}" bash -c '
         local mpv_config_path tmpdir
         mpv_config_path="${HOME}/.config/mpv"
-        mkdir -vp "${mpv_config_path}/scripts"
+        mkdir -vp "${mpv_config_path}"/{scripts,shaders}
         tmpdir=$(mktemp -d)
 
         (
@@ -301,6 +301,8 @@ apt_common() {
         wget -O "${mpv_config_path}/scripts/visualizer.lua" https://raw.githubusercontent.com/mfcc64/mpv-scripts/master/visualizer.lua
         wget -O "${mpv_config_path}/scripts/crop.lua" https://raw.githubusercontent.com/occivink/mpv-scripts/master/scripts/crop.lua
         wget -O "${mpv_config_path}/scripts/encode.lua" https://raw.githubusercontent.com/occivink/mpv-scripts/master/scripts/encode.lua
+        wget -O "${mpv_config_path}/scripts/mpv360.lua" https://raw.githubusercontent.com/kasper93/mpv360/master/scripts/mpv360.lua
+        wget -O "${mpv_config_path}/shaders/mpv360.glsl" https://raw.githubusercontent.com/kasper93/mpv360/master/shaders/mpv360.glsl
         '
     fi
 }
