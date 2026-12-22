@@ -209,6 +209,7 @@ bindsym --locked XF86AudioLowerVolume exec swayosd-client --output-volume -5
 # SwayOSD
 bindsym --locked XF86AudioPlay  exec swayosd-client --playerctl play-pause
 bindsym --locked XF86AudioPause exec swayosd-client --playerctl play-pause
+bindsym --locked XF86AudioPrev  exec swayosd-client --playerctl previous
 bindsym --locked XF86AudioNext  exec swayosd-client --playerctl next
 
 # Screen Brightness Controls

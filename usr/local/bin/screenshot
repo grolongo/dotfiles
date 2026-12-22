@@ -5,7 +5,7 @@ set -o pipefail
 IFS=$'\n\t'
 
 readonly prog="${0##*/}"
-folder="${HOME}/Pictures/screenshots"
+folder="${HOME}/Pictures/Screenshots"
 
 usage() {
     cat << EOF
