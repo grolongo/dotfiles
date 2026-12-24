@@ -1,9 +1,16 @@
 {
+    ////////////////////////////////////////////////////////////////////////////
+    // Modules layout
+    ////////////////////////////////////////////////////////////////////////////
+
     "position": "bottom",
     "height": 0,
     "spacing": 0,
 
     "modules-left": [
+        "niri/workspaces",
+        "wlr/taskbar",
+        "niri/window",
         "sway/workspaces",
         "sway/mode",
         "sway/scratchpad"
@@ -35,10 +42,16 @@
         "clock"
     ],
 
-    "custom/sep": {
-        "format": "│",
-        "interval": "once",
-        "tooltip": false
+    ////////////////////////////////////////////////////////////////////////////
+    // Modules settings
+    ////////////////////////////////////////////////////////////////////////////
+
+    "wlr/taskbar": {
+        "icon-size": 24
+    },
+
+    "niri/window": {
+        "separate-outputs": true
     },
 
     "sway/scratchpad": {
@@ -52,6 +65,12 @@
         "format-disabled": "<span color='#309bff'>󰂲</span> off",
         "format-connected": "<span color='#309bff'>󰂯</span> ({num_connections}) {device_alias} {device_address}",
         "format-connected-battery": "<span color='#309bff'>󰂯</span> ({num_connections}) {device_alias} {device_address} {device_battery_percentage}%",
+        "tooltip": false
+    },
+
+    "custom/sep": {
+        "format": "│",
+        "interval": "once",
         "tooltip": false
     },
 

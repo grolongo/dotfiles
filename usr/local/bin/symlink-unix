@@ -208,11 +208,13 @@ symlink_i3() {
     fi
 }
 
-symlink_sway() {
-    if confirm "link SwayWM files?" "Y"; then
+symlink_wm() {
+    if confirm "link Wayland window manager files?" "Y"; then
         # wm
         mkdir -vp "${HOME}/.config/sway"
         symlink ".config/sway/config"
+        mkdir -vp "${HOME}/.config/niri"
+        symlink ".config/niri/config.kdl"
 
         # statusbar
         mkdir -vp "${HOME}/.config/waybar"
@@ -227,6 +229,10 @@ symlink_sway() {
         mkdir -vp "${HOME}/.config/swaylock"
         symlink ".config/swaylock/config"
 
+        # idle
+        mkdir -vp "${HOME}/.config/swayidle"
+        symlink ".config/swayidle/config"
+
         # image viewer
         mkdir -vp "${HOME}/.config/swayimg"
         symlink ".config/swayimg/config"
@@ -236,8 +242,8 @@ symlink_sway() {
         symlink ".config/tofi/config"
 
         # terminal
-        mkdir -vp "${HOME}/.config/foot"
-        symlink ".config/foot/foot.ini"
+        # mkdir -vp "${HOME}/.config/foot"
+        # symlink ".config/foot/foot.ini"
         mkdir -vp "${HOME}/.config/ghostty"
         symlink ".config/ghostty/config.ghostty"
 
@@ -309,7 +315,7 @@ main() {
     symlink_git
     symlink_streamlink
     symlink_i3
-    symlink_sway
+    symlink_wm
     symlink_tlp
     symlink_binary
 }

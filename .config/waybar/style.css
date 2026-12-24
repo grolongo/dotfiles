@@ -57,6 +57,15 @@ button {
     margin: 3px 3px 0px 0px;
 }
 
+#taskbar {
+    margin: 3px 0px 0px 7px;
+}
+
+#window {
+    color: #cccccc;
+    margin: 0px 0px 0px 10px;
+}
+
 #scratchpad {
     border: 1px solid #ff0000;
     background-color: #900000;
@@ -83,6 +92,10 @@ button {
 /* #workspaces { */
 /* margin: 0px 5px; */
 /* } */
+
+#taskbar button {
+    margin: 0px 1px 0px 0px;
+}
 
 #clock {
     margin: 0px 0px 0px 8px;
